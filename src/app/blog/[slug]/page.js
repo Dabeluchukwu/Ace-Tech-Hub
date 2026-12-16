@@ -168,21 +168,22 @@ export default function BlogPost() {
             )}
           </div>
 
-          {/* Blog Content */}
-          <div className="bg-[#0D1F3A]/50 rounded-2xl p-6 md:p-10 lg:p-12 border border-white/5">
-            <div 
-    className="prose prose-lg max-w-none text-white
+     {/* Blog Content */}
+<div className="bg-[#0D1F3A]/50 rounded-2xl p-6 md:p-10 lg:p-12 border border-white/5">
+  <div
+    className="prose prose-lg prose-invert max-w-none
       prose-headings:text-white
-      prose-h1:text-white prose-h2:text-white prose-h3:text-white
-      prose-p:text-white
-      prose-a:text-cyan-400 hover:prose-a:text-cyan-300
+      prose-h2:text-white prose-h3:text-white prose-h4:text-white
+      prose-p:text-slate-200
+      prose-a:text-cyan-400 hover:prose-a:text-cyan-300 prose-a:no-underline hover:prose-a:underline
       prose-strong:text-white
-      prose-li:text-white
-      prose-blockquote:text-white prose-blockquote:border-cyan-400
-      prose-code:text-cyan-400 prose-code:bg-white/5 prose-code:px-1 prose-code:rounded
-      prose-pre:bg-[#1a2438] prose-pre:border prose-pre:border-white/10"
-    style={{ color: 'white !important' }}
-    dangerouslySetInnerHTML={{ __html: post.content }}
+      prose-li:text-slate-200
+      prose-blockquote:text-slate-300 prose-blockquote:border-cyan-400
+      prose-code:text-cyan-400 prose-code:bg-white/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
+      prose-code:before:content-none prose-code:after:content-none
+      prose-pre:bg-[#0a1424] prose-pre:border prose-pre:border-white/10
+      prose-hr:border-white/10"
+    dangerouslySetInnerHTML={{ __html: post.content || '' }}
   />
 </div>
 

@@ -207,7 +207,7 @@ export default function ProjectDetail() {
                 <h2 className="text-2xl font-semibold mb-4">
                   Project Overview
                 </h2>
-                <p className="text-slate-400 leading-relaxed text-lg">
+                <p className="text-slate-400 leading-relaxed text-lg whitespace-pre-line break-words">
                   {project.description}
                 </p>
               </div>

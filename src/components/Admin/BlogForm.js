@@ -424,6 +424,7 @@ const handleImageUpload = async (e) => {
       content: formData.content,
       excerpt: formData.excerpt?.trim() || '',
       featuredImage: formData.featuredImage || '',
+        featuredImageKey: formData.featuredImageKey || '',
       tags: formData.tags.split(',').map(t => t.trim()).filter(Boolean),
       status: formData.status,
     };

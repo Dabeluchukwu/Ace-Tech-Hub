@@ -2,14 +2,22 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Loader2, Search, X, Filter, Eye, ExternalLink } from "lucide-react";
+import {
+  ArrowRight,
+  Loader2,
+  Search,
+  X,
+  Filter,
+  Eye,
+  ExternalLink,
+} from "lucide-react";
 import { getServices } from "@/lib/api";
 import { motion } from "framer-motion";
 
 // Animation variants
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
 };
 
 const staggerContainer = {
@@ -19,8 +27,8 @@ const staggerContainer = {
     transition: {
       staggerChildren: 0.1,
       delayChildren: 0.2,
-    }
-  }
+    },
+  },
 };
 
 const staggerCards = {
@@ -30,8 +38,8 @@ const staggerCards = {
     transition: {
       staggerChildren: 0.1,
       delayChildren: 0.3,
-    }
-  }
+    },
+  },
 };
 
 // Fallback filters if no services exist
@@ -51,7 +59,7 @@ export default function PortfolioHero() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [filters, setFilters] = useState(defaultFilters);
-  
+
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -65,27 +73,27 @@ export default function PortfolioHero() {
   const fetchServices = async () => {
     try {
       setLoading(true);
-      
+
       // Build query params
       const params = {
         page: currentPage,
         limit: itemsPerPage,
       };
-      
+
       if (activeFilter !== "All Projects") {
         params.category = activeFilter;
       }
-      
+
       if (searchQuery.trim()) {
         params.search = searchQuery.trim();
       }
-      
+
       const response = await getServices(params);
       const data = response.data || [];
       setServices(data);
       setTotalPages(response.totalPages || 1);
       setTotalItems(response.total || 0);
-      
+
       // Update filters
       if (response.categories && response.categories.length > 0) {
         setFilters(["All Projects", ...response.categories]);
@@ -106,8 +114,8 @@ export default function PortfolioHero() {
     title: service.title || "Untitled Project",
     desc: service.description || "No description available.",
     imageUrl: service.imageUrl || null,
-    gradient: service.featured 
-      ? "from-cyan-500/20 via-blue-500/10 to-transparent" 
+    gradient: service.featured
+      ? "from-cyan-500/20 via-blue-500/10 to-transparent"
       : "from-slate-700/30 via-slate-800/20 to-transparent",
     button: !!service.liveUrl,
     liveUrl: service.liveUrl,
@@ -125,7 +133,7 @@ export default function PortfolioHero() {
 
   const handlePageChange = (page) => {
     setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   // Loading State
@@ -138,10 +146,11 @@ export default function PortfolioHero() {
             Our <span className="text-cyan-400">Portfolio</span>
           </h1>
           <p className="mt-4 text-slate-400 max-w-xl text-lg">
-            Exploring the intersection of technical precision and creative momentum.
+            Exploring the intersection of technical precision and creative
+            momentum.
           </p>
         </section>
-        
+
         <section className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div
@@ -208,7 +217,8 @@ export default function PortfolioHero() {
               No Works or Services Yet
             </h2>
             <p className="text-slate-400 max-w-md mx-auto">
-              We're currently building amazing things. Check back soon to see our latest projects!
+              We're currently building amazing things. Check back soon to see
+              our latest projects!
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <span className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm text-slate-400">
@@ -226,43 +236,40 @@ export default function PortfolioHero() {
 
   // Main Render
   return (
-    <motion.main 
+    <motion.main
       className="min-h-screen bg-[#020617] px-6 md:px-16 py-16 text-white"
       initial="hidden"
       animate="visible"
       variants={staggerContainer}
     >
-      
       {/* Hero Section */}
-      <motion.section 
-        className="max-w-6xl mx-auto mb-12"
-        variants={fadeUp}
-      >
-        <motion.div 
+      <motion.section className="max-w-6xl mx-auto mb-12" variants={fadeUp}>
+        <motion.div
           className="w-16 h-[2px] bg-cyan-400 mb-6"
           initial={{ width: 0 }}
           animate={{ width: 64 }}
           transition={{ duration: 0.6 }}
         />
-        <motion.h1 
+        <motion.h1
           className="text-4xl md:text-6xl font-bold leading-tight"
           variants={fadeUp}
         >
           Our <span className="text-cyan-400">Portfolio</span>
         </motion.h1>
-        <motion.p 
+        <motion.p
           className="mt-4 text-slate-400 max-w-xl text-lg"
           variants={fadeUp}
         >
-          Exploring the intersection of technical precision and creative momentum.
+          Exploring the intersection of technical precision and creative
+          momentum.
         </motion.p>
-        
-        <motion.div 
+
+        <motion.div
           className="mt-6 flex flex-wrap items-center gap-6"
           variants={fadeUp}
         >
           <span className="text-sm text-slate-500">
-            {totalItems} {totalItems === 1 ? 'project' : 'projects'} available
+            {totalItems} {totalItems === 1 ? "project" : "projects"} available
           </span>
           <span className="text-sm text-slate-500">
             Page {currentPage} of {totalPages}
@@ -271,16 +278,13 @@ export default function PortfolioHero() {
       </motion.section>
 
       {/* Search and Filter Bar */}
-      <motion.section 
+      <motion.section
         className="max-w-6xl mx-auto mb-10"
         variants={staggerContainer}
       >
         <div className="flex flex-col md:flex-row md:items-center gap-4">
           <div className="flex-1 relative">
-            <motion.div 
-              className="relative"
-              variants={fadeUp}
-            >
+            <motion.div className="relative" variants={fadeUp}>
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 w-4 h-4" />
               <input
                 type="text"
@@ -342,12 +346,9 @@ export default function PortfolioHero() {
       </motion.section>
 
       {/* Projects Grid */}
-      <motion.section 
-        className="max-w-6xl mx-auto"
-        variants={staggerCards}
-      >
+      <motion.section className="max-w-6xl mx-auto" variants={staggerCards}>
         {projects.length === 0 ? (
-          <motion.div 
+          <motion.div
             className="bg-white/5 border border-white/10 rounded-3xl p-12 text-center"
             variants={fadeUp}
           >
@@ -356,7 +357,7 @@ export default function PortfolioHero() {
               No matching projects
             </h3>
             <p className="text-slate-400 max-w-md mx-auto">
-              {searchQuery 
+              {searchQuery
                 ? `No projects found matching "${searchQuery}". Try adjusting your search.`
                 : `No projects found in "${activeFilter}".`}
             </p>
@@ -385,7 +386,7 @@ export default function PortfolioHero() {
               >
                 {/* Animated Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
+
                 {/* Decorative Elements */}
                 <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl group-hover:bg-cyan-500/10 transition-all duration-500" />
                 <div className="absolute bottom-0 left-0 w-24 h-24 bg-blue-500/5 rounded-full blur-2xl group-hover:bg-blue-500/10 transition-all duration-500" />
@@ -393,7 +394,7 @@ export default function PortfolioHero() {
                 <div className="relative z-10 flex flex-col h-full">
                   {/* Featured Image */}
                   {p.imageUrl && (
-                    <motion.div 
+                    <motion.div
                       className="mb-4 rounded-xl overflow-hidden h-48 w-full"
                       whileHover={{ scale: 1.02 }}
                       transition={{ duration: 0.3 }}
@@ -403,7 +404,7 @@ export default function PortfolioHero() {
                         alt={p.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         onError={(e) => {
-                          e.target.style.display = 'none';
+                          e.target.style.display = "none";
                         }}
                       />
                     </motion.div>
@@ -420,8 +421,8 @@ export default function PortfolioHero() {
                       </span>
                     )}
                     <span className="text-xs text-slate-500">
-                        👁️ {p.views || 0}
-                      </span>
+                      👁️ {p.views || 0}
+                    </span>
                   </div>
 
                   {/* Title */}
@@ -430,7 +431,7 @@ export default function PortfolioHero() {
                   </h2>
 
                   {/* Description */}
-                  <p className="mt-3 text-slate-400 max-w-md line-clamp-3 flex-1">
+                  <p className="mt-3 text-slate-400 max-w-md line-clamp-3 flex-1 whitespace-pre-line break-words">
                     {p.desc}
                   </p>
 
@@ -464,7 +465,7 @@ export default function PortfolioHero() {
                     >
                       View Details <Eye size={16} />
                     </motion.button>
-                    
+
                     {/* Live Project Button - Only shows if liveUrl exists */}
                     {p.button && p.liveUrl && (
                       <motion.a
@@ -495,7 +496,7 @@ export default function PortfolioHero() {
             >
               Previous
             </button>
-            
+
             <div className="flex gap-1">
               {[...Array(totalPages)].map((_, index) => {
                 const page = index + 1;
@@ -511,18 +512,25 @@ export default function PortfolioHero() {
                       onClick={() => handlePageChange(page)}
                       className={`w-10 h-10 rounded-lg transition ${
                         currentPage === page
-                          ? 'bg-cyan-500 text-black font-medium'
-                          : 'bg-white/5 text-white hover:bg-white/10 border border-white/10'
+                          ? "bg-cyan-500 text-black font-medium"
+                          : "bg-white/5 text-white hover:bg-white/10 border border-white/10"
                       }`}
                     >
                       {page}
                     </button>
                   );
                 } else if (
-                  page === 2 && currentPage > 3 ||
-                  page === totalPages - 1 && currentPage < totalPages - 2
+                  (page === 2 && currentPage > 3) ||
+                  (page === totalPages - 1 && currentPage < totalPages - 2)
                 ) {
-                  return <span key={page} className="w-10 h-10 flex items-center justify-center text-slate-500">...</span>;
+                  return (
+                    <span
+                      key={page}
+                      className="w-10 h-10 flex items-center justify-center text-slate-500"
+                    >
+                      ...
+                    </span>
+                  );
                 }
                 return null;
               })}
